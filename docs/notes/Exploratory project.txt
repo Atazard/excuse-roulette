@@ -1,0 +1,636 @@
+Project Summary: Excuse Roulette
+A hands-on exploration of System Design, CI/CD, and Modern Java
+
+Status: Planning phase
+Confidence: 100% that this reflects our agreed direction.
+
+Purpose: This document summarizes our discussions and can serve both as a project reference and as an initial prompt for future development conversations.
+
+1. Project Overview
+The Idea
+
+Build an application tentatively named Excuse Roulette, inspired by Zachary Huang's Excuse Generator example.
+
+The application will initially allow users to create, store, retrieve, and randomly generate excuses.
+
+However, the application's functionality is not the primary objective.
+
+The real goal is to use it as a practical environment for exploring modern software engineering concepts, particularly:
+
+System design and architecture
+Java 21 and Spring Boot
+Database design and optimization
+Unit and integration testing
+CI/CD pipelines
+Docker and containerization
+Horizontal scaling and load balancing
+Caching
+Message queues
+Scheduling
+Distributed systems
+Reliability and fault tolerance
+Monitoring and observability
+
+The project should evolve incrementally, with each new technology introduced to address a specific problem.
+
+Inspiration
+
+Two videos by Zachary Huang:
+
+Give Me 27 Minutes, I'll Make CI/CD Click Forever
+Give Me 44 Minutes, I'll Make System Design Click Forever
+
+The goal is to explore the concepts demonstrated in both videos through a single evolving application.
+
+We may also borrow ideas from the Dinner Roulette example, particularly for introducing scheduling and asynchronous processing.
+
+2. Core Development Philosophy
+
+The project should follow several principles.
+
+2.1 Start simple and evolve
+
+Do not build a complex distributed system from the beginning.
+
+Start with a functional application and progressively introduce architectural improvements.
+
+The preferred learning cycle is:
+
+Implement a simple solution.
+Identify a limitation or potential problem.
+Reproduce or simulate that problem.
+Introduce a technology or architectural pattern to address it.
+Test and measure the results.
+Understand the tradeoffs.
+
+For example, before introducing Redis, measure database performance and establish a baseline.
+
+2.2 Understand concepts, not just configurations
+
+The objective is not simply to configure Redis, RabbitMQ, or Nginx.
+
+For each technology, understand:
+
+What problem does it solve?
+Why is it necessary?
+How does it work?
+What alternatives exist?
+What additional complexity does it introduce?
+What happens when it fails?
+2.3 Maintain testability
+
+The application should use appropriate abstractions and separation of concerns.
+
+For example:
+
+Controllers handle HTTP requests.
+Services implement business logic.
+Repositories handle persistence.
+Dependencies are injected through constructors.
+Business logic can be unit-tested without a running database.
+
+Avoid unnecessary abstractions and premature overengineering.
+
+2.4 Incremental development
+
+Prefer small, independently testable changes.
+
+For complex features:
+
+Discuss the architecture.
+Identify the smallest useful implementation.
+Implement a proof of concept.
+Test it.
+Refactor where necessary.
+Continue to the next feature.
+
+Do not implement the entire application or infrastructure in one step.
+
+3. Application Functionality
+Initial Features
+
+The first version should provide:
+
+Creating excuses.
+Persisting excuses in PostgreSQL.
+Retrieving excuses.
+Filtering excuses by category.
+Generating random excuses.
+A simple HTML interface for interacting with the application.
+
+Example categories might include:
+
+Work
+School
+Social events
+Appointments
+General
+
+These are illustrative, not finalized requirements.
+
+The excuses should not be hardcoded in JavaScript or application source code.
+
+They should be stored in a database and accessed through a repository abstraction.
+
+Potential Future Features
+
+The application may eventually support:
+
+User accounts.
+Excuse ratings.
+Popular excuses.
+Generation history.
+Advanced filtering.
+Scheduled excuse generation.
+Scheduled notifications.
+Asynchronous excuse processing.
+File attachments.
+Usage statistics.
+
+These features are candidates rather than commitments.
+
+We should select them based on the architectural concepts we want to explore.
+
+4. Technology Stack
+Backend
+Component	Technology
+Language	Java 21
+Framework	Spring Boot
+Build tool	Maven or Gradle, TBD
+Persistence	Spring Data JPA, tentatively
+Database	PostgreSQL
+Unit testing	JUnit 5, Mockito
+Integration testing	Testcontainers
+API style	REST
+
+Java 21 was selected because it provides experience with modern Java features and may become relevant to an upcoming migration at work.
+
+The project will not use the BO2 framework.
+
+Frontend
+
+Initial approach: Plain HTML with minimal CSS and JavaScript.
+
+The frontend should:
+
+Be extremely simple.
+Provide a visual way to interact with the application.
+Prioritize functionality over aesthetics.
+Avoid unnecessary frontend frameworks.
+
+We do not need React, Angular, or Vue.
+
+A potential future exploration is HTMX, allowing us to introduce more dynamic interactions without building a traditional JavaScript-heavy frontend.
+
+The exact frontend integration approach remains undecided.
+
+Development Environment
+Windows
+IntelliJ IDEA
+Docker Desktop
+WSL, where appropriate
+Git
+GitHub
+
+The intention is to develop and run the application primarily on the local machine.
+
+5. Architecture
+Initial Architecture
+
+Start with a modular monolith.
+
+The application should have clear responsibilities:
+
+HTTP Controller → Application Service → Repository → PostgreSQL
+
+The service layer should depend on abstractions where they provide genuine benefits.
+
+For example:
+
+public interface ExcuseRepository {
+ 
+    Excuse save(Excuse excuse);
+ 
+    List<Excuse> findByCategory(ExcuseCategory category);
+}
+
+This enables service-layer unit tests using mocks or fakes.
+
+Integration tests can verify the actual persistence implementation against PostgreSQL.
+
+The initial architecture should be simple, but flexible enough to support future changes.
+
+Important: We should not introduce microservices merely to practice distributed systems. We can explore many distributed-system concepts using multiple instances of a monolithic application and supporting infrastructure.
+
+6. Infrastructure and Cost Constraints
+Primary Requirement: €0 Recurring Infrastructure Costs
+
+This is a personal exploratory project with no expected real users.
+
+Therefore:
+
+Prefer locally hosted services.
+Use Docker Compose for infrastructure.
+Use free and open-source technologies.
+Consider cloud services only when a free tier is sufficient.
+Avoid paid hosting, managed databases, and unnecessary subscriptions.
+Do not require the application to be publicly accessible.
+
+The objective is to reproduce realistic architectural scenarios without paying for production infrastructure.
+
+Proposed Infrastructure
+Service	Technology	When introduced
+Application	Spring Boot	Version 1
+Database	PostgreSQL	Version 1
+Containers	Docker	Early
+CI/CD	GitHub Actions	Version 2
+Reverse proxy	Nginx	Scaling experiments
+Cache	Redis	Performance experiments
+Message broker	RabbitMQ	Async processing
+Object storage	MinIO or alternative	File storage experiments
+Monitoring	Prometheus	Observability
+Dashboards	Grafana	Observability
+Load testing	k6	Performance experiments
+
+All major infrastructure components should be runnable locally.
+
+Free tiers and licensing conditions should be verified when adopting each service.
+
+CI/CD Considerations
+
+GitHub Actions is the preferred CI/CD platform.
+
+Potential workflow:
+
+Push changes to a feature branch.
+Open a pull request.
+Automatically compile the application.
+Execute unit and integration tests.
+Require successful checks before merging.
+Build a Docker image.
+Deploy locally.
+
+We may eventually explore a self-hosted GitHub Actions runner.
+
+Security is particularly important here because a self-hosted runner could execute code with access to the development machine.
+
+7. Learning Roadmap
+
+The following roadmap is provisional and may change as we learn.
+
+Version 1: Application Foundation
+
+Goal: Build a functional, testable application.
+
+Topics:
+
+Java 21
+Spring Boot
+REST APIs
+Dependency injection
+PostgreSQL
+Repository abstraction
+Unit testing
+Integration testing
+Basic HTML frontend
+
+Deliverable:
+
+A user can create, retrieve, and randomly generate excuses through a simple web interface.
+
+Version 2: CI/CD
+
+Goal: Automate validation and deployment.
+
+Topics:
+
+GitHub Actions
+Automated builds
+Pull request checks
+Docker images
+Deployment pipelines
+Environment configuration
+Secrets management
+Rollbacks
+
+Deliverable:
+
+A working CI/CD pipeline that validates changes and supports local deployment.
+
+Version 3: Scaling and Performance
+
+Goal: Understand how an application behaves under increasing load.
+
+Topics:
+
+Horizontal scaling
+Stateless applications
+Load balancing
+Nginx
+Database indexes
+Query optimization
+Redis caching
+Cache invalidation
+
+Deliverable:
+
+Multiple application instances behind a load balancer, with measurable performance experiments.
+
+Version 4: Asynchronous Processing and Scheduling
+
+Goal: Explore background processing and distributed coordination.
+
+Potential functionality:
+
+Scheduled Excuses
+
+Users can configure recurring excuse generation.
+
+This allows us to investigate:
+
+Scheduled jobs.
+Application restarts.
+Missed executions.
+Duplicate job execution.
+Scheduling across multiple application instances.
+
+Asynchronous Excuse Processing
+
+Submitted excuses enter a processing workflow.
+
+This allows us to investigate:
+
+RabbitMQ.
+Producers and consumers.
+Background workers.
+Message acknowledgment.
+Retries.
+Dead-letter queues.
+Idempotency.
+Eventual consistency.
+
+The specific features will be designed when we reach this phase.
+
+Version 5: Reliability and Observability
+
+Goal: Understand how to build and troubleshoot resilient applications.
+
+Topics:
+
+Timeouts
+Retries
+Circuit breakers
+Rate limiting
+Structured logging
+Metrics
+Prometheus
+Grafana
+Failure simulations
+
+Deliverable:
+
+An application whose behavior can be monitored and tested under different failure conditions.
+
+Version 6: Advanced System Design
+
+Goal: Explore more complex distributed-system concepts.
+
+Potential topics:
+
+Database replication
+Read replicas
+Replication lag
+Sharding
+Object storage
+CDNs
+Distributed consistency
+Advanced load testing
+
+Not every concept necessarily needs a permanent place in the application.
+
+Some can be explored through isolated experiments.
+
+8. Documentation and Learning
+
+The project should serve as both a working application and a personal learning reference.
+
+For significant architectural changes, consider maintaining Architecture Decision Records (ADRs).
+
+Examples:
+
+Why PostgreSQL?
+Why a modular monolith?
+Why introduce Redis?
+Why use RabbitMQ instead of synchronous processing?
+Why implement idempotency?
+
+For each experiment, document:
+
+The original problem.
+The initial implementation.
+The observed behavior.
+The proposed solution.
+The implementation.
+Measurements or test results.
+Lessons learned.
+
+Where appropriate, deliberately simulate failures to understand how the system responds.
+
+9. Decisions Already Made
+Decision	Status
+Excuse Generator as project concept	Agreed
+Expand functionality to support architectural experiments	Agreed
+Java 21	Agreed
+Spring Boot	Preferred
+PostgreSQL	Preferred
+Simple HTML frontend	Agreed
+Explore HTMX later	Planned possibility
+IntelliJ IDEA	Agreed
+Docker Desktop	Agreed
+Primarily local hosting	Agreed
+Target €0 recurring infrastructure costs	Required
+GitHub Actions for CI/CD	Preferred
+Incremental development	Agreed
+Testable, modular architecture	Required
+Start with a modular monolith	Recommended
+10. Decisions Still Open
+
+Before implementing Version 1, we need to decide:
+
+Domain model: What exactly constitutes an excuse? Which fields and relationships do we need?
+Database schema: How should excuses and categories be represented?
+API design: Which endpoints should the initial application expose?
+Package structure: How should we organize controllers, services, repositories, and domain objects?
+Frontend integration: Should we use Spring MVC with Thymeleaf, static HTML with JavaScript, or another minimal approach?
+Build tool: Maven or Gradle?
+Testing strategy: Which components need unit tests, integration tests, or both?
+Initial Docker setup: Which components should run in containers during development?
+
+We should discuss these decisions before writing implementation code.
+
+11. Reusable Project Prompt
+
+The following is a condensed, self-contained prompt you can copy into a new conversation.
+
+BEGIN PROMPT
+
+I want to start a long-term exploratory software engineering project called Excuse Roulette.
+
+The project is inspired by Zachary Huang's videos:
+
+Give Me 27 Minutes, I'll Make CI/CD Click Forever
+Give Me 44 Minutes, I'll Make System Design Click Forever
+Project Objective
+
+Build an Excuse Generator application that gradually evolves into a more sophisticated system.
+
+The main objective is not the application itself, but learning modern software engineering concepts through practical implementation.
+
+I want to explore:
+
+Java 21 and Spring Boot
+Clean architecture and testability
+PostgreSQL
+Unit and integration testing
+CI/CD with GitHub Actions
+Docker and Docker Compose
+Load balancing and horizontal scaling
+Database optimization
+Redis caching
+RabbitMQ and asynchronous processing
+Scheduling
+Idempotency
+Rate limiting
+Reliability patterns
+Monitoring and observability
+Advanced distributed-system concepts
+My Background
+
+I am a software engineer experienced with Java 8, the BO2 framework, enterprise applications, SQL, JUnit, Mockito, and IntelliJ IDEA.
+
+I have some experience with Docker Desktop and WSL.
+
+I want to learn modern Java, particularly Java 21, because my professional environment may migrate to it.
+
+Technology Preferences
+Backend: Java 21 with Spring Boot
+Database: PostgreSQL
+Frontend: Initially simple HTML with minimal CSS and JavaScript
+Future frontend exploration: HTMX
+Testing: JUnit 5, Mockito, Testcontainers
+Development environment: Windows, IntelliJ IDEA, Docker Desktop
+Version control: Git and GitHub
+CI/CD: GitHub Actions
+Infrastructure: Primarily Docker Compose
+
+Additional technologies should be introduced incrementally.
+
+Cost Constraints
+
+I want recurring infrastructure costs to remain at €0.
+
+This is a personal learning project without real users.
+
+Prefer locally hosted services and free software.
+
+Cloud services should only be considered when their free tiers are sufficient and do not introduce unexpected charges.
+
+The application does not initially need public hosting.
+
+Initial Functionality
+
+The first version should support:
+
+Creating excuses.
+Storing excuses in PostgreSQL.
+Retrieving excuses.
+Filtering by category.
+Randomly generating excuses.
+Interacting through a simple HTML page.
+
+Excuses must not be hardcoded in JavaScript or application source code.
+
+Persistence should be abstracted so business logic can be unit-tested independently of the database.
+
+Future Functionality
+
+We may introduce:
+
+Excuse ratings.
+Popular excuses.
+Generation history.
+Scheduled excuse generation.
+Asynchronous excuse processing.
+Notifications.
+Attachments.
+Usage statistics.
+
+These features should provide meaningful opportunities to explore system-design concepts.
+
+For example, scheduled excuse generation could introduce scheduling and distributed coordination, while asynchronous processing could introduce RabbitMQ, retries, and idempotency.
+
+Development Philosophy
+
+Follow these principles:
+
+Start with a modular monolith.
+Avoid premature microservices and unnecessary abstractions.
+Prioritize clean separation of responsibilities and testability.
+Work incrementally.
+Discuss architecture before implementation.
+Build a small proof of concept before adding complexity.
+Introduce technologies to solve identifiable problems.
+Reproduce problems before implementing solutions whenever practical.
+Measure performance improvements rather than assuming them.
+Explore failure scenarios and architectural tradeoffs.
+Maintain a working application throughout development.
+Document important architectural decisions and lessons learned.
+How I Want Us to Collaborate
+
+I prefer an iterative, discussion-driven approach.
+
+Do not immediately generate a complete application or large amounts of code.
+
+Instead:
+
+Discuss design alternatives.
+Explain the reasoning behind recommendations.
+Identify important tradeoffs.
+Break implementation into small steps.
+Let me implement and test each step before proceeding.
+Help troubleshoot issues as they arise.
+Avoid changing previously agreed architectural decisions without discussing them.
+
+When writing code, use Java 21 features appropriately and explain unfamiliar concepts.
+
+Security and correctness should be considered throughout development.
+
+Current Status
+
+We have agreed on the project concept, general technology stack, development environment, cost constraints, and incremental approach.
+
+We have not designed or implemented Version 1 yet.
+
+The next step is to design Version 1, beginning with the domain model and minimum viable functionality.
+
+I want us to discuss the design together before writing code.
+
+END PROMPT
+My recommendation for our next discussion
+
+We should begin with the domain model and the exact behavior of the Excuse Generator.
+
+In particular, I'd like to explore one interesting design question:
+
+Should an excuse be a complete, predefined sentence, or should we support generating excuses by combining different components?
+
+For example:
+
+Predefined: "I'm late because my car broke down."
+Composable: Combine a situation, an event, and a consequence to construct an excuse.
+
+The second approach could make the application more interesting and introduce additional business logic worth testing, but it would also increase the initial complexity.
+
+We don't have to choose the more complex option immediately. We could start with predefined excuses stored in PostgreSQL and evolve toward composable excuses later.
+
+That would fit our guiding principle perfectly: start simple, then introduce complexity deliberately.
