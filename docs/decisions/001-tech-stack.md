@@ -1,9 +1,5 @@
 # 001 - Technology Stack
 
-## Status
-
-Accepted
-
 ## Context
 
 A modern Java application to explore system design, CI/DC and dockerization concepts.
