@@ -41,6 +41,8 @@ Stop and remove containers (preserving the volumes): `docker compose down`
 
 Connect to the db form the infra/ dir: `docker compose exec postgres psql -U excuse_app -d excuse_roulette`
 
+Exit with \q.
+
 ## CI/CD
 
 The workflow executes the following on push to dev or PR to main: `./mvnw --batch-mode --no-transfer-progress verify`
