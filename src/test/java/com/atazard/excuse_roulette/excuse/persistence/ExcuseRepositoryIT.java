@@ -1,10 +1,10 @@
-package com.atazard.excuse_roulette.integration_tests;
+package com.atazard.excuse_roulette.excuse.persistence;
 
 import com.atazard.excuse_roulette.excuse.domain.Excuse;
 import com.atazard.excuse_roulette.excuse.domain.ExcuseCategory;
 import com.atazard.excuse_roulette.excuse.domain.ExcuseSeverity;
-import com.atazard.excuse_roulette.excuse.persistence.ExcuseRepository;
-import com.atazard.excuse_roulette.excuse.persistence.ExcuseSpecification;
+import com.atazard.excuse_roulette.config.BaseIT;
+import com.atazard.excuse_roulette.samples.ExcuseSamples;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,12 +28,7 @@ public class ExcuseRepositoryIT extends BaseIT {
 
     @BeforeEach
     void setUp() {
-        excuseRepository.saveAll(List.of(
-                Excuse.builder().excuseText("My car broke down.").excuseCategory(ExcuseCategory.WORK).excuseSeverity(ExcuseSeverity.MODERATE).build(),
-                Excuse.builder().excuseText("My alarm didn't ring.").excuseCategory(ExcuseCategory.WORK).excuseSeverity(ExcuseSeverity.MINOR).build(),
-                Excuse.builder().excuseText("My dog ate my homework.").excuseCategory(ExcuseCategory.SCHOOL).excuseSeverity(ExcuseSeverity.MODERATE).build(),
-                Excuse.builder().excuseText("I forgot about the appointment.").excuseCategory(ExcuseCategory.GENERAL).excuseSeverity(ExcuseSeverity.MINOR).build()
-        ));
+        excuseRepository.saveAll(ExcuseSamples.getSampleExcuses());
 
         entityManager.flush();
         entityManager.clear();

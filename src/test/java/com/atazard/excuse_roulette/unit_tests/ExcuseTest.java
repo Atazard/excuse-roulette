@@ -33,7 +33,7 @@ public class ExcuseTest {
     }
 
     @Test
-    void TestExcuse_shouldCreateValidExcuse() {
+    void testExcuse_shouldCreateValidExcuse() {
         Excuse excuse = Excuse.builder()
                 .excuseText("This is a valid excuse")
                 .excuseCategory(ExcuseCategory.GENERAL)
@@ -47,7 +47,7 @@ public class ExcuseTest {
     }
 
     @Test
-    void TestExcuse_shouldErrorIfMissingExcuseCategory() {
+    void testExcuse_shouldErrorIfMissingExcuseCategory() {
         Excuse excuse = Excuse.builder()
                 .excuseText("test")
                 .excuseSeverity(ExcuseSeverity.MINOR)
@@ -64,7 +64,7 @@ public class ExcuseTest {
     }
 
     @Test
-    void TestExcuse_shouldErrorIfMissingExcuseSeverity() {
+    void testExcuse_shouldErrorIfMissingExcuseSeverity() {
         Excuse excuse = Excuse.builder()
                 .excuseText("test")
                 .excuseCategory(ExcuseCategory.GENERAL)
