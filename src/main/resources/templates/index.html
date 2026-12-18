@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Excuse Roulette</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .filters {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        select, input, button {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #results {
+            margin-top: 30px;
+        }
+
+        .excuse {
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🎲 Excuse Roulette</h1>
+
+<p>Need an excuse? Let fate decide!</p>
+
+<form class="filters"
+      th:action="@{/generate}"
+      method="get">
+
+    <div>
+        <label for="category">Category</label>
+
+        <select id="category" name="category">
+
+            <option value="">Any Category</option>
+
+            <option th:each="category : ${categories}"
+                    th:value="${category.name()}"
+                    th:text="${category.label}">
+            </option>
+
+        </select>
+    </div>
+
+    <div>
+        <label for="severity">Severity</label>
+
+        <select id="severity" name="severity">
+
+            <option value="">Any Severity</option>
+
+            <option th:each="severity : ${severities}"
+                    th:value="${severity.name()}"
+                    th:text="${severity.label}">
+            </option>
+
+        </select>
+    </div>
+
+    <div>
+        <label for="count">Number of excuses</label>
+
+        <input type="number"
+               id="count"
+               name="count"
+               min="1"
+               max="10"
+               value="1"
+               required>
+    </div>
+
+    <button type="submit">
+        Generate Excuse
+    </button>
+
+</form>
+
+<section id="results">
+
+    <div class="excuse"
+         th:each="excuse : ${excuses}">
+
+        <p th:text="${excuse.text}"></p>
+
+    </div>
+
+</section>
+
+</body>
+</html>
