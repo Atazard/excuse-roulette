@@ -1,5 +1,8 @@
-package com.atazard.excuse_roulette.excuse;
+package com.atazard.excuse_roulette.excuse.persistence;
 
+import com.atazard.excuse_roulette.excuse.domain.Excuse;
+import com.atazard.excuse_roulette.excuse.domain.ExcuseCategory;
+import com.atazard.excuse_roulette.excuse.domain.ExcuseSeverity;
 import org.springframework.data.jpa.domain.Specification;
 
 public class ExcuseSpecification {

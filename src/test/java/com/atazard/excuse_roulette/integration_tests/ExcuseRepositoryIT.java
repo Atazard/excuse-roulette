@@ -1,6 +1,10 @@
 package com.atazard.excuse_roulette.integration_tests;
 
-import com.atazard.excuse_roulette.excuse.*;
+import com.atazard.excuse_roulette.excuse.domain.Excuse;
+import com.atazard.excuse_roulette.excuse.domain.ExcuseCategory;
+import com.atazard.excuse_roulette.excuse.domain.ExcuseSeverity;
+import com.atazard.excuse_roulette.excuse.persistence.ExcuseRepository;
+import com.atazard.excuse_roulette.excuse.persistence.ExcuseSpecification;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

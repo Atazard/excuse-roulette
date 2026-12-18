@@ -1,8 +1,8 @@
 package com.atazard.excuse_roulette.unit_tests;
 
-import com.atazard.excuse_roulette.excuse.Excuse;
-import com.atazard.excuse_roulette.excuse.ExcuseCategory;
-import com.atazard.excuse_roulette.excuse.ExcuseSeverity;
+import com.atazard.excuse_roulette.excuse.domain.Excuse;
+import com.atazard.excuse_roulette.excuse.domain.ExcuseCategory;
+import com.atazard.excuse_roulette.excuse.domain.ExcuseSeverity;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
