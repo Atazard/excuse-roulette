@@ -1,4 +1,4 @@
-package com.atazard.excuse_roulette;
+package com.atazard.excuse_roulette.integration_tests;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -9,7 +9,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 
 @SpringBootTest
 @Testcontainers
-class ExcuseRouletteApplicationTests {
+class ExcuseRouletteApplicationIT {
 
 	@Container
 	@ServiceConnection

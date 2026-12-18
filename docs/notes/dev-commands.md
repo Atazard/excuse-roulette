@@ -10,6 +10,14 @@ Base command for clean and verify: `.\mvnw.cmd clean verify`
 
 Force dependency updates: `.\mvnw.cmd -U  clean verify`
 
+| Command                                   | Behavior                               |
+|-------------------------------------------|----------------------------------------|
+| .\mvnw.cmd test                           | Run unit tests                         |
+| .\mvnw.cmd verify                         | Run unit and integration tests         |
+| .\mvnw.cmd verify -DskipITs               | Run unit tests, skip integration tests |
+| .\mvnw.cmd package -DskipTests -DskipITs  | Build without executing tests          |
+| .\mvnw.cmd package -Dmaven.test.skip=true | Skip test compilation and execution    |
+
 ## Java
 
 Check JAVA_HOME: `echo $env:JAVA_HOME`
