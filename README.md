@@ -71,10 +71,10 @@ Local hardware, electricity, and storage still have costs.
 
 ## 📚 Project Documentation
 
-- [Current project status](docs/current-project-status.md): completed work, open tasks, and next steps
-- [Decisions](docs/decisions/): technical choices and trade-offs
-- [Experiments](docs/experiments/): reproducible demonstrations and results
-- [Notes](docs/notes/): development commands, troubleshooting, and learning notes
+- [Current project status](docs/notes/current-project-status.md): completed work, open tasks, and next steps
+- [Decisions](docs/decisions): technical choices and trade-offs
+- [Experiments](docs/experiments): reproducible demonstrations and results
+- [Notes](docs/notes): development commands, troubleshooting, and learning notes
 
 ## 📺 Inspiration
 

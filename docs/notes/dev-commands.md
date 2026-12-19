@@ -1,56 +1,72 @@
 # Development Commands
 
-Quick reference for useful commands for PowerShell through Intellij
+Commands below assume **Windows PowerShell** and the Maven Wrapper.
 
-## Maven
+## Maven (repository root)
 
-We use Maven Wrapper so all commands begin with .\mvnw.cmd
+```powershell
+.\mvnw.cmd -version
+.\mvnw.cmd test                             # Unit tests only
+.\mvnw.cmd clean verify                     # All tests, including Testcontainers ITs
+.\mvnw.cmd verify -DskipITs                 # Skip integration tests
+.\mvnw.cmd package -DskipTests -DskipITs    # Skip executing tests
+.\mvnw.cmd -U clean verify                  # Retry dependency updates
+```
 
-Base command for clean and verify: `.\mvnw.cmd clean verify`
-
-Force dependency updates: `.\mvnw.cmd -U  clean verify`
-
-| Command                                   | Behavior                               |
-|-------------------------------------------|----------------------------------------|
-| .\mvnw.cmd test                           | Run unit tests                         |
-| .\mvnw.cmd verify                         | Run unit and integration tests         |
-| .\mvnw.cmd verify -DskipITs               | Run unit tests, skip integration tests |
-| .\mvnw.cmd package -DskipTests -DskipITs  | Build without executing tests          |
-| .\mvnw.cmd package -Dmaven.test.skip=true | Skip test compilation and execution    |
+> **Before `verify`: Start Docker Desktop.** Testcontainers needs a running Docker engine.
 
 ## Java
 
-Check JAVA_HOME: `echo $env:JAVA_HOME`
+```powershell
+java -version
+.\mvnw.cmd -version
+echo $env:JAVA_HOME
+```
 
-Add Java21 to Path (found from Intellij):
+Both Java and Maven should use Java 21. Prefer a permanent Windows user-level `JAVA_HOME`/`Path` configuration to daily manual changes.
 
-    $env:JAVA_HOME = "PATH_TO_JDK_21"
-    $env:Path = "$env:JAVA_HOME\bin;$env:Path"
+## Docker Compose (from `infra/`)
 
-## Docker Compose
+```powershell
+cd infra
+docker compose config --quiet
+docker compose up -d
+docker compose ps
+docker compose logs postgres
+docker compose stop
+docker compose down
+```
 
-Run the following commands from the infra/ directory, otherwise we need to add extra flags.
+`docker compose down -v` **deletes the database volume**. From the repository root, use `docker compose --env-file infra/.env -f infra/compose.yaml ...` instead.
 
-Validate configuration (remove quiet flag to see specifics): `docker compose config --quiet`
+## PostgreSQL (from `infra/`)
 
-If not in infra/ directory: `docker compose --env-file infra/.env -f infra/compose.yaml config`
+```powershell
+docker compose exec postgres psql -U excuse_app -d excuse_roulette
+```
 
-Start PostgreSQL: `docker compose up -d`
+```sql
+SELECT current_database(), current_schema();
+SELECT version, description, success FROM flyway_schema_history ORDER BY installed_rank;
+SELECT category, severity, COUNT(*) FROM excuses GROUP BY category, severity ORDER BY category, severity;
+```
 
-Check container status: `docker compose ps`
+Use `\q` to exit. DBeaver Community is available for visual inspection.
 
-View logs: `docker compose logs postgres`
+## Spring Boot / Thymeleaf
 
-Stop containers: `docker compose stop`
+- Run the application with the `dev` Spring profile from IntelliJ.
+- Browse to `http://localhost:8080/`.
+- `application-dev.properties` loads `db/migration` and `db/data` and disables Thymeleaf template caching.
+- `application-test.properties` loads only `db/migration`.
+- Local database values come from `infra/.env`; do not commit the file.
 
-Stop and remove containers (preserving the volumes): `docker compose down`
+## Git and CI
 
-## PostgreSQL
+```powershell
+git status
+git branch --show-current
+git push
+```
 
-Connect to the db form the infra/ dir: `docker compose exec postgres psql -U excuse_app -d excuse_roulette`
-
-Exit with \q.
-
-## CI/CD
-
-The workflow executes the following on push to dev or PR to main: `./mvnw --batch-mode --no-transfer-progress verify`
+CI is intended to run Maven `verify` on pushes to any branch and on pull requests targeting `main`. Check the actual committed `.github/workflows/ci.yml` before assuming the updated trigger is active.

@@ -1,49 +1,33 @@
 # Project Status
 
-## Completed
+## Completed / Confirmed
 
-| Component                             | Status                                                                              |
-|---------------------------------------|-------------------------------------------------------------------------------------|
-| GitHub repository                     | Created (private)                                                                   |
-| README and project documentation      | Established                                                                         |
-| Spring Boot / Java 21 / Maven Wrapper | Configured                                                                          |
-| Lombok                                | Added                                                                               |
-| Docker Compose and local PostgreSQL   | Working                                                                             |
-| Local configuration                   | Centralized in Git-ignored `infra/.env`                                             |
-| Spring Boot database connection       | Working                                                                             |
-| Flyway                                | Schema and demo seed migrations applied                                             |
-| Testcontainers                        | PostgreSQL integration configured                                                   |
-| Testing                               | Unit and integration test structure established; latest local `clean verify` passed |
-| GitHub Actions                        | CI build and tests passing at last confirmed run                                    |
-| Git branching                         | `dev` and `main` established                                                        |
-| Database GUI                          | DBeaver connected                                                                   |
-| Excuse domain                         | Entity, category/severity enums, and criteria record implemented locally            |
-| Persistence                           | Repository and dynamic Specifications implemented locally                           |
-| Repository integration tests          | Shared infrastructure and controlled test fixtures implemented locally              |
+| Area | Status |
+| --- | --- |
+| Repository | Public GitHub repository; `main` and development branches exist |
+| Development | Java 21, Spring Boot 4.2.1, Maven Wrapper, IntelliJ IDEA |
+| Database | PostgreSQL 18 via Docker Compose; DBeaver connection working |
+| Local configuration | Git-ignored `infra/.env`; secrets management deferred |
+| Schema/data | Flyway schema and demo seed migrations, including V3 |
+| Domain | Excuse entity, enums with labels, and `ExcuseCriteria` record |
+| Persistence | Spring Data JPA repository and composable Specifications |
+| Service | Generation service and uniform random selection strategy with shared abstract strategy |
+| Tests | JUnit/Mockito unit tests and PostgreSQL Testcontainers integration tests; latest reported local tests green |
+| Frontend foundation | Thymeleaf page renders dynamic category/severity options |
+| CI | GitHub Actions Maven `verify` pipeline established |
 
-## In Progress
+## Current Feature: Basic Frontend and Generation
 
-- [ ] Review and commit Excuse domain, Flyway, persistence, test, and documentation changes on `dev`.
-- [ ] Push changes and confirm the latest GitHub Actions run passes.
-- [ ] Merge the feature into `main` when ready.
-
-## Next Milestone: Version 1 - Excuse Generation
-
-- [ ] Implement the generation service and unit tests.
-- [ ] Apply optional category and severity filters through the repository.
-- [ ] Select one or more distinct random excuses in Java, with a default count of 1.
-- [ ] Handle no matching excuses with the agreed humorous fallback, without masking database errors.
-- [ ] Define REST endpoints and response DTOs.
-- [ ] Build a minimal HTML page with filters, a Generate button, and results.
-- [ ] Add controller and end-to-end integration tests as appropriate.
+- [ ] Implement the GET generation handler and connect it to `ExcuseService`.
+- [ ] Render selected excuses in Thymeleaf using the actual `excuseText` property.
+- [ ] Preserve optional filters and default count of 1 in the web flow.
+- [ ] Render the humorous no-match fallback without hiding infrastructure failures.
+- [ ] Add web/controller tests and verify the full browser flow.
 
 ## Deferred
 
-| Topic                                   | Status                                                             |
-|-----------------------------------------|--------------------------------------------------------------------|
-| Branch protection                       | Deferred while repository remains private                          |
-| Advanced secrets management             | Deferred; local `.env` accepted for development                    |
-| User submissions and saved preferences  | Future features                                                    |
-| Composable excuses                      | Future feature                                                     |
-| Additional quality tooling              | Revisit PMD, Spotless, OpenRewrite, ArchUnit, and others as useful |
-| Scaling, caching, messaging, monitoring | Future demonstrable experiments                                    |
+- Advanced secrets management and deployment infrastructure.
+- User submissions, saved preferences, and composable excuses.
+- Popularity-based and recent-history-aware selection strategies.
+- Load balancing, caching, messaging, scheduling, monitoring, and performance experiments.
+- Additional code-quality tools such as OpenRewrite, PMD, Spotless, and ArchUnit.
