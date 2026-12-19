@@ -7,6 +7,7 @@ import com.atazard.excuse_roulette.samples.ExcuseSamples;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -46,5 +47,12 @@ public class RandomExcuseSelectionStrategyTest {
         List<Excuse> result = strategy.select(new ArrayList<>(), 2);
 
         assertTrue(result.isEmpty());
+    }
+
+    @Test
+    void testSelect_shouldNotReturnDuplicatedExcuses() {
+        List<Excuse> result = strategy.select(candidates, 5);
+
+        assertEquals(result.size(), new HashSet<>(result).size());
     }
 }

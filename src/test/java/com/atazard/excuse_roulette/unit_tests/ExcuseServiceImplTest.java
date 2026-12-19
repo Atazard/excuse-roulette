@@ -18,10 +18,8 @@ import org.springframework.data.jpa.domain.Specification;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.verifyNoInteractions;
-import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class ExcuseServiceImplTest {
@@ -35,14 +33,12 @@ public class ExcuseServiceImplTest {
     @InjectMocks
     ExcuseServiceImpl service;
 
-    List<Excuse> sampleExcuses = ExcuseSamples.getSampleExcuses();
-
     @Test()
     void testGenerate_shouldThrowIllegalArgumentExceptionWhenCountIsLessThanZero() {
         ExcuseCriteria criteria = new ExcuseCriteria(ExcuseCategory.GENERAL, ExcuseSeverity.MINOR);
 
         assertThrows(IllegalArgumentException.class, () -> service.generate(criteria, -1));
-        verifyNoInteractions(excuseSelectionStrategy);
+        verifyNoInteractions(excuseRepository, excuseSelectionStrategy);
     }
 
     @Test
@@ -52,5 +48,22 @@ public class ExcuseServiceImplTest {
         List<Excuse> result = service.generate(new ExcuseCriteria(ExcuseCategory.GENERAL, ExcuseSeverity.MINOR), 1);
 
         assertTrue(result.isEmpty());
+        verify(excuseSelectionStrategy).select(List.of(), 1);
+    }
+
+    @Test
+    void testGenerate_shouldReturnSelectedExcuses() {
+        ExcuseCriteria criteria = new ExcuseCriteria(ExcuseCategory.WORK, ExcuseSeverity.MODERATE);
+
+        List<Excuse> candidates = ExcuseSamples.getSampleExcuses();
+
+        // The first sample matches the above criteria.
+
+        when(excuseRepository.findAll(ArgumentMatchers.<Specification<Excuse>>any())).thenReturn(candidates);
+
+        service.generate(criteria, 1);
+
+        verify(excuseRepository).findAll(ArgumentMatchers.<Specification<Excuse>>any());
+        verify(excuseSelectionStrategy).select(candidates, 1);
     }
 }

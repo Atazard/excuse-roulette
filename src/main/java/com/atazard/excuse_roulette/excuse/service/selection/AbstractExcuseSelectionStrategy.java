@@ -4,6 +4,7 @@ import com.atazard.excuse_roulette.excuse.domain.Excuse;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 
 abstract class AbstractExcuseSelectionStrategy implements ExcuseSelectionStrategy {
@@ -18,7 +19,9 @@ abstract class AbstractExcuseSelectionStrategy implements ExcuseSelectionStrateg
             return List.of();
         }
 
-        List<Excuse> distinctCandidates = new ArrayList<>(new HashSet<>(candidates));
+        // Remove duplicate candidates while preserving their original order.
+        // This allows selection strategies to rely on deterministic input ordering.
+        List<Excuse> distinctCandidates = new ArrayList<>(new LinkedHashSet<>(candidates));
 
         int effectiveCount = Math.min(count, distinctCandidates.size());
 
