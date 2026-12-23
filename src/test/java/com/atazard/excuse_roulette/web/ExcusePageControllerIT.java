@@ -125,7 +125,7 @@ class ExcusePageControllerIT extends BaseIT {
                 .andExpect(status().isBadRequest())
                 .andExpect(view().name("index"))
                 .andExpect(model().attributeHasFieldErrors("form","category"))
-                .andExpect(content().string(containsString("is not a valid category.")));
+                .andExpect(content().string(containsString("&quot;INVALID&quot; is not a valid category.")));
     }
 
     @Test
@@ -136,7 +136,7 @@ class ExcusePageControllerIT extends BaseIT {
                 .andExpect(status().isBadRequest())
                 .andExpect(view().name("index"))
                 .andExpect(model().attributeHasFieldErrors("form","severity"))
-                .andExpect(content().string(containsString("is not a valid severity.")));
+                .andExpect(content().string(containsString("&quot;INVALID&quot; is not a valid severity.")));
     }
 
     @Test
@@ -147,7 +147,7 @@ class ExcusePageControllerIT extends BaseIT {
                 .andExpect(status().isBadRequest())
                 .andExpect(view().name("index"))
                 .andExpect(model().attributeHasFieldErrors("form","count"))
-                .andExpect(content().string(containsString("is not a valid whole number.")));
+                .andExpect(content().string(containsString("&quot;abc&quot; is not a valid whole number.")));
     }
 
     @Test
@@ -159,8 +159,8 @@ class ExcusePageControllerIT extends BaseIT {
                 .andExpect(status().isBadRequest())
                 .andExpect(view().name("index"))
                 .andExpect(model().attributeHasFieldErrors("form", "category", "severity"))
-                .andExpect(content().string(containsString("is not a valid category.")))
-                .andExpect(content().string(containsString("is not a valid severity.")));
+                .andExpect(content().string(containsString("&quot;abc&quot; is not a valid category.")))
+                .andExpect(content().string(containsString("&quot;xyz&quot; is not a valid severity.")));
     }
 
     private Excuse createExcuse(String text, ExcuseCategory category, ExcuseSeverity severity) {
