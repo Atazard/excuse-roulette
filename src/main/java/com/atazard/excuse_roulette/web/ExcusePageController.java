@@ -67,13 +67,9 @@ public class ExcusePageController {
         Map<String, String> messages = new HashMap<>();
 
         for (FieldError error : bindingResult.getFieldErrors()) {
-
             String resolvedMessage = messageSource.getMessage(error, locale);
-
             String rejectedValue = formatRejectedValue(error.getRejectedValue());
-
             String message = rejectedValue == null ? resolvedMessage : "\"" + rejectedValue + "\" " + resolvedMessage;
-
             messages.putIfAbsent(error.getField(), message);
         }
 

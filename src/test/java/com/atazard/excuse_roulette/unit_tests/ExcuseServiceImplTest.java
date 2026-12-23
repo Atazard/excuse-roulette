@@ -53,12 +53,10 @@ public class ExcuseServiceImplTest {
 
     @Test
     void testGenerate_shouldReturnSelectedExcuses() {
+        // The first sample matches the following criteria.
         ExcuseCriteria criteria = new ExcuseCriteria(ExcuseCategory.WORK, ExcuseSeverity.MODERATE);
 
         List<Excuse> candidates = ExcuseSamples.getSampleExcuses();
-
-        // The first sample matches the above criteria.
-
         when(excuseRepository.findAll(ArgumentMatchers.<Specification<Excuse>>any())).thenReturn(candidates);
 
         service.generate(criteria, 1);
