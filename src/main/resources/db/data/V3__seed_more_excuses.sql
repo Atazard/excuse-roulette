@@ -1,0 +1,16 @@
+INSERT INTO excuses (text, category, severity) VALUES
+    ('My alarm clock decided that today was a public holiday.','WORK', 'MINOR'),
+    ('My car broke down halfway to the office.', 'WORK', 'MODERATE'),
+    ('A tree fell across my driveway and blocked my car.', 'WORK', 'MAJOR'),
+    ('My notebook mysteriously disappeared between classes.', 'SCHOOL', 'MINOR'),
+    ('My laptop crashed while I was finishing my assignment.', 'SCHOOL', 'MODERATE'),
+    ('A burst water pipe flooded my room and destroyed my notes.', 'SCHOOL', 'MAJOR'),
+    ('I accidentally fell asleep while getting ready.', 'SOCIAL', 'MINOR'),
+    ('I got on the wrong bus and ended up across town.', 'SOCIAL', 'MODERATE'),
+    ('I got stuck in an elevator on my way out.', 'SOCIAL', 'MAJOR'),
+    ('I completely lost track of time while doing chores.', 'FAMILY', 'MINOR'),
+    ('My washing machine flooded the kitchen.', 'FAMILY', 'MODERATE'),
+    ('A plumbing emergency required immediate repairs at home.', 'FAMILY', 'MAJOR'),
+    ('I couldn''t find my keys anywhere.', 'GENERAL', 'MINOR'),
+    ('My phone stopped working and I lost all my reminders.', 'GENERAL', 'MODERATE'),
+    ('A power outage caused several unexpected problems at home.', 'GENERAL', 'MAJOR');

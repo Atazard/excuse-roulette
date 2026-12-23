@@ -1,4 +1,4 @@
-package com.atazard.excuse_roulette.excuse;
+package com.atazard.excuse_roulette.excuse.domain;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;

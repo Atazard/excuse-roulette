@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Excuse Roulette</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif; max-width: 600px; margin: 60px auto; padding: 20px; line-height: 1.5;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .filters {
+            display: flex; flex-direction: column; gap: 15px;
+        }
+
+        label {
+            display: block; margin-bottom: 5px;
+        }
+
+        select, input, button {
+            width: 100%; padding: 10px; box-sizing: border-box;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #results {
+            margin-top: 30px;
+        }
+
+        .excuse {
+            padding: 15px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px;
+        }
+
+        .error {
+            color: #b00020; font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🎲 Excuse Roulette</h1>
+
+<p>Need an excuse? Let fate decide!</p>
+
+<form class="filters" th:action="@{/generate}" th:object="${form}" method="get">
+
+    <div>
+        <label for="category">Category</label>
+
+        <select id="category" th:field="*{category}">
+            <option value="">Any Category</option>
+            <option th:each="category : ${categories}" th:value="${category.name()}" th:text="${category.label}">
+            </option>
+        </select>
+
+        <p th:if="${validationMessages != null and validationMessages.containsKey('category')}"
+           th:text="${validationMessages['category']}" class="error">
+        </p>
+    </div>
+
+    <div>
+        <label for="severity">Severity</label>
+
+        <select id="severity" th:field="*{severity}">
+            <option value="">Any Severity</option>
+            <option th:each="severity : ${severities}" th:value="${severity.name()}" th:text="${severity.label}">
+            </option>
+        </select>
+
+        <p th:if="${validationMessages != null and validationMessages.containsKey('severity')}"
+           th:text="${validationMessages['severity']}" class="error">
+        </p>
+    </div>
+
+    <div>
+        <label for="count">Number of excuses</label>
+
+        <input type="number" id="count" th:field="*{count}" min="1" required>
+
+        <p th:if="${validationMessages != null and validationMessages.containsKey('count')}"
+           th:text="${validationMessages['count']}" class="error">
+        </p>
+    </div>
+
+    <button type="submit">
+        Generate Excuse
+    </button>
+
+</form>
+
+<section id="results">
+
+    <div th:if="${noResults}" class="excuse">
+        <p>The excuse generator wasn't working.</p>
+    </div>
+
+    <div th:each="excuse : ${excuses}" class="excuse">
+        <p th:text="${excuse.excuseText}"></p>
+    </div>
+
+</section>
+
+</body>
+</html>
